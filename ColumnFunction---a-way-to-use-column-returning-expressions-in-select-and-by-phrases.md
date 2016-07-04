@@ -13,3 +13,11 @@ Current idea is to use a ColumnFunction. Here's an example using a theoretical b
 
 `Table t = table.select(product, store, Month.of(salesDate)).where(some filter);`
 
+To make this work, we could implement an interface "Columnar" that would be implemented by both columns and ColumnFunctions:
+
+    public interface Columnar {
+        default Column asColumn();
+    }
+
+ColumnFunctions would override to call an execute function that returns the new derived column. 
+
