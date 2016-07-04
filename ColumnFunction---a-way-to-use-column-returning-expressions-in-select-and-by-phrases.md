@@ -2,12 +2,10 @@ Creating new columns using expressions
 
 Sometimes you don't want the same columns or a subset of columns in the result set, but instead want a new column formed by evaluating an expression on one or more columns. For example, you might want to include the month that a sale occurred, rather than the exact date. This is currently possible using several steps:
 
-`Table filtered = aTable.selectWhere(column("Status").isEqualTo("Ok"));`
-
-`Column month = filtered.dateColumn("startDate").month();`
-
-`filtered.addColumn(month);`
-`filtered.removeColumn("startDate");`
+```Table filtered = aTable.selectWhere(column("Status").isEqualTo("Ok"));
+Column month = filtered.dateColumn("startDate").month();
+filtered.addColumn(month);
+filtered.removeColumn("startDate");```
 
 However, it would be helpful to express this as part of the original query statement.
 
